@@ -1,0 +1,45 @@
+00500093 //  0: addi x1, x0, 5         x1 = 5
+00700113 //  4: addi x2, x0, 7         x2 = 7
+002081B3 //  8: add x3, x1, x2         x3 = 12
+40110233 // 12: sub x4, x2, x1         x4 = 2
+0021F2B3 // 16: and x5, x3, x2         x5 = 12 AND 7 = 4
+0021E333 // 20: or x6, x3, x2          x6 = 12 OR 7 = 15
+0021C3B3 // 24: xor x7, x3, x2         x7 = 12 XOR 7 = 11
+00409413 // 28: slli x8, x1, 4         x8 = 5 shifted left 4 = 80
+FF000493 // 32: addi x9, x0, -16       x9 = -16
+4024D513 // 36: srai x10, x9, 2        x10 = -16 shifted right 2 keeping sign = -4
+01C4D593 // 40: srli x11, x9, 28       x11 = -16 shifted right 28 = 15
+0014A633 // 44: slt x12, x9, x1        x12 = (-16 < 5) = 1
+0014B6B3 // 48: sltu x13, x9, x1       x13 = (huge < 5) = 0
+12345737 // 52: lui x14, 0x12345       x14 = 12345000
+00000797 // 56: auipc x15, 0           x15 = address of this instruction = 56
+00302023 // 60: sw x3, 0(x0)           shelf box 0 = 12
+00E02223 // 64: sw x14, 4(x0)          shelf box 1 = 12345000
+00002803 // 68: lw x16, 0(x0)          x16 = 12 (read back)
+00402883 // 72: lw x17, 4(x0)          x17 = 12345000 (read back)
+01180933 // 76: add x18, x16, x17      x18 = 1234500C
+00500993 // 80: addi x19, x0, 5        loop counter = 5
+00000A13 // 84: addi x20, x0, 0        sum = 0
+013A0A33 // 88: add x20, x20, x19      sum = sum + counter
+FFF98993 // 92: addi x19, x19, -1      counter = counter - 1
+FE099CE3 // 96: bne x19, x0, L         if counter is not 0, jump back
+01402423 // 100: sw x20, 8(x0)          shelf box 2 = 15
+00000A93 // 104: addi x21, x0, 0        score = 0
+00108463 // 108: beq x1, x1, +8         equal, so jump over the next line
+064A8A93 // 112: addi x21, x21, 100     (must be skipped)
+00208463 // 116: beq x1, x2, +8         5 vs 7 not equal, so do NOT jump
+001A8A93 // 120: addi x21, x21, 1       score = 1
+0014C463 // 124: blt x9, x1, +8         -16 < 5, so jump over the next line
+064A8A93 // 128: addi x21, x21, 100     (must be skipped)
+0014E463 // 132: bltu x9, x1, +8        huge < 5 is false, so do NOT jump
+002A8A93 // 136: addi x21, x21, 2       score = 3
+0020D463 // 140: bge x1, x2, +8         5 >= 7 is false, so do NOT jump
+004A8A93 // 144: addi x21, x21, 4       score = 7
+0014F463 // 148: bgeu x9, x1, +8        huge >= 5 is true, so jump over the next line
+064A8A93 // 152: addi x21, x21, 100     (must be skipped)
+00100B13 // 156: addi x22, x0, 1        x22 = 1
+00C000EF // 160: jal x1, F              call the function, x1 remembers where to come back
+064B0B13 // 164: addi x22, x22, 100     after coming back: x22 = 111
+0000006F // 168: jal x0, 0              stay here forever (the end)
+00AB0B13 // 172: addi x22, x22, 10      function body: x22 = 11
+00008067 // 176: jalr x0, 0(x1)         return to the caller

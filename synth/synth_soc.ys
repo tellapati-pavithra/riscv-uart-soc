@@ -1,0 +1,4 @@
+read_verilog rtl/alu.v rtl/regfile.v rtl/immgen.v rtl/cpu.v rtl/bus.v rtl/rom.v rtl/ram.v rtl/uart_tx.v rtl/uart_rx.v rtl/uart.v rtl/soc.v
+hierarchy -top soc
+synth -top soc
+tee -o synth/report.txt stat

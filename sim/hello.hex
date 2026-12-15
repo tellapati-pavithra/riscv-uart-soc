@@ -1,0 +1,38 @@
+000200B7 //   0: lui x1, 0x20           x1 = 00020000 (the UART window)
+08000113 //   4: addi x2, x0, 128       x2 = 80 hex, where the letters are kept
+00012183 //   8: lw x3, 0(x2)           x3 = next letter
+00018E63 //  12: beq x3, x0, D          a zero means the message is finished
+0040A203 //  16: lw x4, 4(x1)           read the UART status
+00127213 //  20: andi x4, x4, 1         keep only the busy light
+FE021CE3 //  24: bne x4, x0, W          still busy, so look again
+0030A023 //  28: sw x3, 0(x1)           send the letter
+00410113 //  32: addi x2, x2, 4         move to the next letter
+FE5FF06F //  36: jal x0, L              do it again
+0000006F //  40: jal x0, D              stay here forever (the end)
+@20 // the letters start here (word 32 = byte address 80 hex)
+00000048 // H
+00000065 // e
+0000006C // l
+0000006C // l
+0000006F // o
+00000020 // space
+00000066 // f
+00000072 // r
+0000006F // o
+0000006D // m
+00000020 // space
+0000006D // m
+00000079 // y
+00000020 // space
+00000066 // f
+00000069 // i
+00000072 // r
+00000073 // s
+00000074 // t
+00000020 // space
+00000053 // S
+0000006F // o
+00000043 // C
+00000021 // !
+0000000A // new line
+00000000 // end of message

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" font-family="Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="670" fill="#ffffff"/>
+  <text x="640" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">RISC-V CPU + UART Peripheral SoC</text>
+
+  <!-- outer SoC boundary -->
+  <rect x="20" y="62" width="1200" height="548" rx="10" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="40" y="86" font-size="15" font-weight="bold" fill="#374151">soc.v (top level)</text>
+
+  <!-- clock and reset -->
+  <text x="240" y="52" text-anchor="middle" font-size="13" fill="#111827">clk, reset</text>
+  <line x1="240" y1="56" x2="240" y2="108" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- CPU -->
+  <rect x="50" y="110" width="380" height="470" rx="8" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="240" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">cpu.v  (single-cycle, RV32I subset)</text>
+
+  <rect x="70" y="155" width="150" height="50" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="145" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">pc</text>
+  <text x="145" y="194" text-anchor="middle" font-size="12" fill="#374151">program counter</text>
+
+  <rect x="240" y="155" width="170" height="50" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="325" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">decode / control</text>
+  <text x="325" y="194" text-anchor="middle" font-size="12" fill="#374151">is_load, is_branch, ...</text>
+
+  <rect x="70" y="235" width="150" height="50" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="145" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">immgen</text>
+  <text x="145" y="274" text-anchor="middle" font-size="12" fill="#374151">rebuilds the immediate</text>
+
+  <rect x="240" y="235" width="170" height="60" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="325" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">regfile</text>
+  <text x="325" y="273" text-anchor="middle" font-size="12" fill="#374151">32 x 32, x0 always 0</text>
+  <text x="325" y="288" text-anchor="middle" font-size="12" fill="#374151">2 read ports, 1 write port</text>
+
+  <rect x="150" y="335" width="190" height="60" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="245" y="358" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">alu</text>
+  <text x="245" y="378" text-anchor="middle" font-size="12" fill="#374151">10 operations + eq, lt, ltu</text>
+
+  <rect x="70" y="440" width="340" height="50" rx="5" fill="#fff" stroke="#3b6fd4"/>
+  <text x="240" y="461" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">write-back mux</text>
+  <text x="240" y="479" text-anchor="middle" font-size="12" fill="#374151">imm, pc+imm, pc+4, load data, ALU result</text>
+
+  <line x1="220" y1="180" x2="240" y2="180" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="325" y1="205" x2="325" y2="235" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="145" y1="285" x2="190" y2="335" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="300" y1="295" x2="300" y2="335" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="245" y1="395" x2="245" y2="440" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="240" y="520" text-anchor="middle" font-size="12" fill="#374151">one instruction per clock tick:</text>
+  <text x="240" y="537" text-anchor="middle" font-size="12" fill="#374151">fetch, decode, execute, memory, write-back</text>
+
+  <!-- CPU <-> ROM -->
+  <line x1="430" y1="150" x2="560" y2="150" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="495" y="142" text-anchor="middle" font-size="12" fill="#111827">imem_addr (pc)</text>
+  <line x1="560" y1="190" x2="430" y2="190" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="495" y="182" text-anchor="middle" font-size="12" fill="#111827">instruction</text>
+
+  <!-- ROM -->
+  <rect x="560" y="110" width="250" height="110" rx="8" fill="#e6f4ea" stroke="#2f855a" stroke-width="2"/>
+  <text x="685" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">rom.v</text>
+  <text x="685" y="152" text-anchor="middle" font-size="12" fill="#374151">256 x 32, loaded from a hex file</text>
+  <text x="685" y="170" text-anchor="middle" font-size="12" fill="#111827">0x0000_0000</text>
+  <text x="685" y="190" text-anchor="middle" font-size="12" fill="#374151">port 1: instruction fetch</text>
+  <text x="685" y="206" text-anchor="middle" font-size="12" fill="#374151">port 2: data reads</text>
+
+  <!-- CPU <-> BUS -->
+  <line x1="430" y1="350" x2="560" y2="350" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="495" y="342" text-anchor="middle" font-size="11" fill="#111827">addr, wdata, we, en</text>
+  <line x1="560" y1="410" x2="430" y2="410" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="495" y="402" text-anchor="middle" font-size="11" fill="#111827">rdata</text>
+
+  <!-- BUS -->
+  <rect x="560" y="300" width="190" height="150" rx="8" fill="#fef3e2" stroke="#c77700" stroke-width="2"/>
+  <text x="655" y="325" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c4a00">bus.v</text>
+  <text x="655" y="345" text-anchor="middle" font-size="12" fill="#374151">address decoder</text>
+  <text x="655" y="361" text-anchor="middle" font-size="12" fill="#374151">+ read mux</text>
+  <text x="655" y="386" text-anchor="middle" font-size="12" fill="#111827">addr[17:16] picks the room:</text>
+  <text x="655" y="403" text-anchor="middle" font-size="12" fill="#374151">00 ROM · 01 RAM · 10 UART</text>
+  <text x="655" y="428" text-anchor="middle" font-size="11" fill="#374151">anything else reads as 0</text>
+
+  <!-- BUS <-> ROM port 2 -->
+  <line x1="655" y1="300" x2="655" y2="220" stroke="#374151" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="667" y="264" font-size="12" fill="#111827">port 2</text>
+
+  <!-- BUS <-> RAM -->
+  <line x1="750" y1="320" x2="890" y2="320" stroke="#374151" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="820" y="300" text-anchor="middle" font-size="11" fill="#111827">we, addr, wdata</text>
+  <text x="820" y="313" text-anchor="middle" font-size="11" fill="#111827">rdata</text>
+
+  <rect x="890" y="270" width="200" height="90" rx="8" fill="#e6f4ea" stroke="#2f855a" stroke-width="2"/>
+  <text x="990" y="296" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">ram.v</text>
+  <text x="990" y="316" text-anchor="middle" font-size="12" fill="#374151">256 x 32, read and write</text>
+  <text x="990" y="336" text-anchor="middle" font-size="12" fill="#111827">0x0001_0000</text>
+
+  <!-- BUS <-> UART -->
+  <line x1="750" y1="425" x2="890" y2="425" stroke="#374151" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="820" y="405" text-anchor="middle" font-size="11" fill="#111827">sel, we, addr, wdata</text>
+  <text x="820" y="418" text-anchor="middle" font-size="11" fill="#111827">rdata</text>
+
+  <rect x="890" y="390" width="200" height="200" rx="8" fill="#f1e8fb" stroke="#7e3fb8" stroke-width="2"/>
+  <text x="990" y="414" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">uart.v</text>
+  <text x="990" y="432" text-anchor="middle" font-size="12" fill="#374151">memory-mapped registers</text>
+  <text x="990" y="450" text-anchor="middle" font-size="12" fill="#111827">0x0002_0000</text>
+  <text x="990" y="468" text-anchor="middle" font-size="11" fill="#374151">+0 TX   +4 STATUS   +8 RX</text>
+  <rect x="905" y="490" width="80" height="70" rx="5" fill="#fff" stroke="#7e3fb8"/>
+  <text x="945" y="520" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">uart_tx</text>
+  <text x="945" y="538" text-anchor="middle" font-size="11" fill="#374151">sends</text>
+  <rect x="995" y="490" width="80" height="70" rx="5" fill="#fff" stroke="#7e3fb8"/>
+  <text x="1035" y="520" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">uart_rx</text>
+  <text x="1035" y="538" text-anchor="middle" font-size="11" fill="#374151">listens</text>
+
+  <!-- UART pins -->
+  <line x1="1090" y1="525" x2="1262" y2="525" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1176" y="517" text-anchor="middle" font-size="12" fill="#111827">uart_tx_pin</text>
+  <line x1="1262" y1="565" x2="1090" y2="565" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1176" y="557" text-anchor="middle" font-size="12" fill="#111827">uart_rx_pin</text>
+
+  <!-- legend -->
+  <text x="640" y="640" text-anchor="middle" font-size="13" fill="#111827">Memory map:  ROM 0x0000_0000   ·   RAM 0x0001_0000   ·   UART 0x0002_0000 (TX +0x0, STATUS +0x4, RX +0x8)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplYTFlNjQ2NC01OGE0LTRhMzEtOWI5YS1hNTU4ZTZmYTJlMTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNe4VA8ok0enbHiNRJ225SAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZTYzMzNmOS03NDlkLTQ0MTMtYWY1OC03NmZjY2NiMmVjMjhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNol72Wm4if8uF6F67s23cY8AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggrM0uXIc4v0tG378ZniNa7TTMzzESDIA/JKlXZVLHYLykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBJ2UXabsPOxYHfU3oZGkxEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAcIIfMlusJRKn6poS4KYuEIAeeZiI2ViNmuhlUnQrAWZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSQtZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVhMWU2NDY0LTU4YTQtNGEzMS05YjlhLWE1NThlNmZhMmUxMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFkZDg0ZWU0LThjNzAtNDZiNC1iZmE4LWU4NWQ1MmNhYTFmNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCszS5chzi/S0bfvxmeI1rtNMzPMRIMgD8kqVdlUsdgvKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggNvcqGqB7/qpWLaAcZDSkxJyrsWx7T7+DfRRMq0zCwkWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPyx5g0p1fhuPDTn5gFz+q6iqaT8GyMSLSxv2ejtKLR10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEi0JZvf+Za1IJtzUxj2brXXUDqWqFYRnDMAUEiz3LMTobtbd2zWIlqcjaBCa+miaiGv5u5ihFpoMpbaE81IWFc=</c2pa:manifest></metadata></svg>

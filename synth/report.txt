@@ -1,0 +1,282 @@
+
+14. Printing statistics.
+
+=== soc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       22 wires
+      347 wire bits
+       22 public wires
+      347 public wire bits
+        4 ports
+        4 port bits
+        5 submodules
+        1   $paramod$8a270a24dd5356e66e1c02dfb414c1391a8b3aae\rom
+        1   $paramod\uart\CLKS_PER_BIT=s32'00000000000000000000000000000100
+        1   bus
+        1   cpu
+        1   ram
+
+=== $paramod$8a270a24dd5356e66e1c02dfb414c1391a8b3aae\rom ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      211 wires
+      287 wire bits
+        4 public wires
+       80 public wire bits
+        4 ports
+       80 port bits
+      253 cells
+       32   $_ANDNOT_
+       53   $_AND_
+       25   $_MUX_
+       69   $_NAND_
+       11   $_NOR_
+        8   $_NOT_
+       16   $_ORNOT_
+       37   $_OR_
+        2   $_XNOR_
+
+=== $paramod\uart\CLKS_PER_BIT=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      113 wire bits
+       15 public wires
+       92 public wire bits
+        9 ports
+       72 port bits
+       39 cells
+        6   $_ANDNOT_
+       20   $_AND_
+        4   $_OR_
+        9   $_SDFFE_PP0P_
+        2 submodules
+        1   $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000000000100
+        1   $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000000000100
+
+=== $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      104 wires
+      173 wire bits
+       10 public wires
+       43 public wire bits
+        6 ports
+       13 port bits
+      140 cells
+        4   $_ANDNOT_
+       45   $_AND_
+        2   $_MUX_
+       16   $_NAND_
+        6   $_NOR_
+        6   $_NOT_
+        1   $_ORNOT_
+       13   $_OR_
+       20   $_SDFFE_PP0P_
+        9   $_SDFFE_PP1P_
+        1   $_SDFF_PP0_
+        2   $_XNOR_
+       15   $_XOR_
+
+=== ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     8718 wires
+    16723 wire bits
+      261 public wires
+     8266 public wire bits
+        5 ports
+       74 port bits
+    16681 cells
+      317   $_AND_
+     8192   $_DFFE_PP_
+     8160   $_MUX_
+        4   $_NOR_
+        8   $_NOT_
+
+=== $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      197 wires
+      271 wire bits
+        8 public wires
+       35 public wire bits
+        5 ports
+       12 port bits
+      243 cells
+        6   $_ANDNOT_
+       50   $_AND_
+        4   $_DFF_P_
+       91   $_NAND_
+       11   $_NOR_
+        9   $_NOT_
+        3   $_ORNOT_
+       22   $_OR_
+       11   $_SDFFE_PP0P_
+       17   $_SDFF_PP0_
+        3   $_XNOR_
+       16   $_XOR_
+
+=== bus ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      163 wires
+      426 wire bits
+       16 public wires
+      279 public wire bits
+       16 ports
+      279 port bits
+      181 cells
+        3   $_ANDNOT_
+       43   $_AND_
+      128   $_NAND_
+        7   $_NOR_
+
+=== cpu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      626 wires
+     1207 wire bits
+       32 public wires
+      520 public wire bits
+        9 ports
+      164 port bits
+      759 cells
+       13   $_ANDNOT_
+       94   $_AND_
+      124   $_MUX_
+      306   $_NAND_
+       72   $_NOR_
+        8   $_NOT_
+        6   $_ORNOT_
+       24   $_OR_
+        2   $_SDFFE_PP0P_
+       30   $_SDFF_PP0_
+       15   $_XNOR_
+       65   $_XOR_
+        3 submodules
+        1   alu
+        1   immgen
+        1   regfile
+
+=== immgen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       63 wires
+      131 wire bits
+        3 public wires
+       71 public wire bits
+        2 ports
+       64 port bits
+       92 cells
+        5   $_ANDNOT_
+       17   $_AND_
+       61   $_NAND_
+        3   $_NOR_
+        1   $_NOT_
+        3   $_ORNOT_
+        2   $_OR_
+
+=== regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3506 wires
+     4665 wire bits
+       41 public wires
+     1169 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1280 wires
+     1376 wire bits
+        7 public wires
+      103 public wire bits
+        7 ports
+      103 port bits
+     1308 cells
+       28   $_ANDNOT_
+      365   $_AND_
+      223   $_MUX_
+      450   $_NAND_
+       10   $_NOR_
+       10   $_NOT_
+       81   $_ORNOT_
+       98   $_OR_
+       18   $_XNOR_
+       25   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    24249 soc
+      253 $paramod$8a270a24dd5356e66e1c02dfb414c1391a8b3aae\rom
+       39 $paramod\uart\CLKS_PER_BIT=s32'00000000000000000000000000000100
+      243   $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000000000100
+      140   $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000000000100
+      181 bus
+      759 cpu
+     1308   alu
+       92   immgen
+     4553   regfile
+    16681 ram
+
+        +----------Count including submodules.
+        | 
+    14926 wires
+    25719 wire bits
+      419 public wires
+    11005 public wire bits
+       75 ports
+      978 port bits
+        - memories
+        - memory bits
+        - processes
+    24249 cells
+      357   $_ANDNOT_
+     1505   $_AND_
+     9216   $_DFFE_PP_
+        4   $_DFF_P_
+     9814   $_MUX_
+     1828   $_NAND_
+      515   $_NOR_
+       55   $_NOT_
+      430   $_ORNOT_
+      265   $_OR_
+       42   $_SDFFE_PP0P_
+        9   $_SDFFE_PP1P_
+       48   $_SDFF_PP0_
+       40   $_XNOR_
+      121   $_XOR_
+        5 submodules
+        1   $paramod$8a270a24dd5356e66e1c02dfb414c1391a8b3aae\rom
+        1   $paramod\uart\CLKS_PER_BIT=s32'00000000000000000000000000000100
+        1   bus
+        1   cpu
+        1   ram
+
